@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" />
+  <script src="https://use.fontawesome.com/dfba0bb4d8.js"></script>
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb33joqbyMiRSmWvO5fZgeCvXHxC8tEUlWkE2FCRfHj2djsFNx1Myg" crossorigin="anonymous" />
+</head>
+<body>
+ <div id="header">
+        <a href="#" class="logo-text"><h1>Trendleap</h1></a>
+        <div>
+            <ul id="navbar">
+                <a href="#" id="close"><i class='fa fa-close'></i></a>
+                <li><a class="active" href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                <li><button id="logout-btn" class="logout-btn">Logout</button></li>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a>
+            <i id="bar" class="fa fa-bars" aria-hidden="true"></i>      
+        </div>
+    </div>
+
+  <section id="page-headers" class="section-p1">
+    <h2>#cart</h2>
+    <p>Add or remove products from your cart!</p>
+  </section>
+
+  <section id="cart" class="section-p1">
+    <div id="empty-cart-message" style="display: none;">
+      <h2>Your Cart is Empty</h2>
+      <p>Add products to your cart to view them here.</p>
+      <button class="normal" onclick="window.location.href='shop.html'">Go to Shop</button>
+    </div>
+
+    <table width="100%" id="cart-table" style="display: none;">
+      <thead>
+        <tr>
+          <td>REMOVE</td>
+          <td>IMAGE</td>
+          <td>PRODUCT</td>
+          <td>PRICE</td>
+          <td>QUANTITY</td>
+          <td>SUBTOTAL</td>
+        </tr>
+      </thead>
+      <tbody id="cart-items-container">
+        </tbody>
+    </table>
+  </section>
+
+  <section id="cart-add" class="section-p1" style="display: none;">
+    <div id="coupon">
+      <h3>Apply Coupon</h3>
+      <div>
+        <input type="text" placeholder="Enter Your Coupon" />
+        <button class="normal">Apply</button>
+      </div>
+    </div>
+
+    <div id="subtotal">
+      <h3>Cart Totals</h3>
+      <table>
+        <tr>
+          <td>Cart Subtotal</td>
+          <td id="cart-subtotal">$0.00</td>
+        </tr>
+        <tr>
+          <td>Shipping</td>
+          <td>Free</td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td id="cart-total"><strong>$0.00</strong></td>
+        </tr>
+      </table>
+      <button class="normal">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <footer class="section-p1">
+    <div class="col">
+        <a href="#" class="logo-text"><h1  style="color: white;">Trendleap</h1></a>
+        <h4>Contact</h4>
+        <p><strong>Address :</strong> Lorem ipsum dolor sit</p>
+        <p><strong>Phone :</strong> 321456987</p>
+        <p><strong>Hours :</strong> 5hrs</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="icon">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-pinterest-p"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <h4>About</h4>
+        <a href="#">About US</a>
+        <a href="#">Delivery Information</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Contact Us</a>
+        <a href="#">About US</a>
+    </div>
+
+    <div class="col">
+        <h4>MY Account</h4>
+        <a href="#">Sign In</a>
+        <a href="#">View Cart</a>
+        <a href="#">My Wishlist</a>
+        <a href="#">Track My Order</a>
+        <a href="#">Help</a>
+    </div>
+
+
+    <div class="col install">
+        <h4>Install App</h4>
+        <p>From app store or Google PLay Store</p>
+        <div class="row">
+            <img src="images/pay/app.jpg" alt="">
+            <img src="images/pay/play.jpg" alt="">
+        </div>
+        <p>Secured payment Gateways</p>
+        <img src="images/pay/pay.png" alt="">
+    </div>
+
+    <div class="copyright">
+        <p>c 2025, With ❤ Bharani</p>
+    </div>
+
+</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cartTable = document.getElementById('cart-table');
+      const cartItemsContainer = document.getElementById('cart-items-container');
+      const emptyCartMessage = document.getElementById('empty-cart-message');
+      const cartAddSection = document.getElementById('cart-add');
+      const cartSubtotalElement = document.getElementById('cart-subtotal');
+      const cartTotalElement = document.getElementById('cart-total');
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      function saveCart() {
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+
+      function renderCart() {
+        cartItemsContainer.innerHTML = '';
+        let subtotal = 0;
+
+        if (cart.length === 0) {
+          emptyCartMessage.style.display = 'block';
+          cartTable.style.display = 'none';
+          cartAddSection.style.display = 'none';
+        } else {
+          emptyCartMessage.style.display = 'none';
+          cartTable.style.display = 'table';
+          cartAddSection.style.display = 'flex';
+
+          cart.forEach(item => {
+            const row = document.createElement('tr');
+            const itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+
+            row.innerHTML = `
+              <td><a href="#" class="remove-item" data-id="${item.id}"><i class="far fa-times-circle"></i></a></td>
+              <td><img src="${item.image}" alt="${item.name}"></td>
+              <td>${item.name}</td>
+              <td>$${item.price.toFixed(2)}</td>
+              <td><input type="number" value="${item.quantity}" min="1" class="item-quantity" data-id="${item.id}"></td>
+              <td>$${itemTotal.toFixed(2)}</td>
+            `;
+            cartItemsContainer.appendChild(row);
+          });
+        }
+
+        cartSubtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+        // For simplicity, shipping is free. You can add logic for shipping costs.
+        cartTotalElement.textContent = `$${subtotal.toFixed(2)}`;
+
+        attachEventListeners(); // Re-attach event listeners after rendering
+      }
+
+      function attachEventListeners() {
+        // Remove item from cart
+        document.querySelectorAll('.remove-item').forEach(button => {
+          button.onclick = (e) => {
+            e.preventDefault();
+            const idToRemove = e.target.closest('.remove-item').dataset.id;
+            cart = cart.filter(item => item.id !== idToRemove);
+            saveCart();
+          };
+        });
+
+        // Update quantity
+        document.querySelectorAll('.item-quantity').forEach(input => {
+          input.onchange = (e) => {
+            const idToUpdate = e.target.dataset.id;
+            const newQuantity = parseInt(e.target.value);
+            if (newQuantity < 1) {
+              e.target.value = 1; // Prevent quantity from going below 1
+              return;
+            }
+            cart = cart.map(item =>
+              item.id === idToUpdate ? { ...item, quantity: newQuantity } : item
+            );
+            saveCart();
+          };
+        });
+      }
+
+      // Initial render when the page loads
+      renderCart();
+
+      // Mobile navigation toggle (if you implement a hamburger menu)
+      const nav = document.getElementById('navbar');
+      const closeBtn = document.getElementById('close');
+      // const barBtn = document.getElementById('bar'); // Uncomment if you add a mobile bar icon
+
+      // if (barBtn) {
+      //   barBtn.addEventListener('click', () => {
+      //     nav.classList.add('active'); // 'active' class would show the navigation
+      //   });
+      // }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          nav.classList.remove('active'); // 'active' class would hide the navigation
+        });
+      }
+    });
+  </script>
+</body>
+</html>

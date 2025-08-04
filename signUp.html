@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendleap - Signup</title>
+    <link rel="stylesheet" href="signUp.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-container">
+        <div class="hero-content">
+            <h1>Trendleap</h1>
+            <p>Create your Trendleap account and start shopping the latest trends.</p>
+        </div>
+
+        <div id="signup-container">
+            <h2>Sign Up</h2>
+            <form action="" id="signup-form" novalidate autocomplete="off">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Choose a username" required>
+                    <span class="error" id="usernameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                    <span class="error" id="passError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="cpass">Confirm Password</label>
+                    <input type="password" id="cpass" placeholder="Confirm your password" required>
+                    <span class="error" id="cpError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <span class="error" id="emailError"></span>
+                </div>
+                <button type="submit" id="submit-btn">Sign Up</button>
+            </form>
+
+            <div id="form-footer">
+                Already have an account? <a href="login.html">Log in</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="signUp.js"></script>
+</body>
+</html>
